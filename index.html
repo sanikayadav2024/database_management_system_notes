@@ -1,0 +1,759 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Database Notes</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-default { background-color: rgba(84, 72, 49, 0.08); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="25074cf5-1ec6-80de-9ccd-db463319baef" class="page sans"><header><h1 class="page-title">Database Notes</h1><p class="page-description"></p></header><div class="page-body"><p id="25074cf5-1ec6-80dd-80c6-d26307e22a86" class="">DBMS stands for Database Management System. It&#x27;s software that allows you to create, manage, and manipulate databases. A DBMS provides a way to store, retrieve, and modify data in a structured and controlled manner.<br/></p><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">create database</summary><div class="indented"><p id="25074cf5-1ec6-80ee-a8cb-dc734a02fbe0" class="">The CREATE DATABASE statement in SQL is used to create a new database</p><blockquote id="25074cf5-1ec6-8053-9aba-f424f5a6bdbf" class="">CREATE DATABASE database_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-809a-8ad1-e233487063f5" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">CREATE DATABASE CompanyDB;</code></pre></div></details><hr id="25074cf5-1ec6-8042-bb45-da2089f0f0f6"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">create table</summary><div class="indented"><p id="25074cf5-1ec6-8096-81ad-fcea070a472a" class="">The CREATE TABLE statement in SQL is used to create a new table in a database.</p><blockquote id="25074cf5-1ec6-80b9-ac19-e750b3536e0e" class="">CREATE TABLE table_name (<br/>column1 data_type constraints,<br/>column2 data_type constraints,<br/>...<br/>);</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80e3-ac2f-c3e6b7efdb2c" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    Name VARCHAR(255) NOT NULL,
+    Department VARCHAR(255),
+    Salary DECIMAL(10, 2),
+    HireDate DATE
+);</code></pre></div></details><hr id="25074cf5-1ec6-803b-81ba-f3025c78a0c4"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">constraints</summary><div class="indented"><p id="25074cf5-1ec6-8039-b5c4-d6da0ab8e9dc" class="">Constraints in SQL are used to enforce data integrity and relationships within a database. They help ensure the accuracy, reliability, and consistency of data.<br/></p><ol type="1" id="25074cf5-1ec6-807b-8114-df7b983e2400" class="numbered-list" start="1"><li>PRIMARY KEY (PK): Uniquely identifies each row in a table.</li></ol><ol type="1" id="25074cf5-1ec6-8017-aa78-f81475c740d7" class="numbered-list" start="2"><li>FOREIGN KEY (FK): Establishes a relationship between two tables.</li></ol><ol type="1" id="25074cf5-1ec6-8009-b4ee-c0f7d9fbd2e4" class="numbered-list" start="3"><li>NOT NULL: Ensures a column cannot contain null values.</li></ol><ol type="1" id="25074cf5-1ec6-80a2-ba85-fca3a49063e3" class="numbered-list" start="4"><li>UNIQUE: Ensures all values in a column are unique.</li></ol><ol type="1" id="25074cf5-1ec6-80ee-8405-fec2d2915c4b" class="numbered-list" start="5"><li>CHECK: Ensures data in a column meets specific conditions.</li></ol><ol type="1" id="25074cf5-1ec6-80fb-81a1-f3001e6f3c55" class="numbered-list" start="6"><li>DEFAULT: Provides a default value for a column when no value is specified.</li></ol></div></details><hr id="25074cf5-1ec6-8025-bad4-f3cb45786a4d"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">alter table</summary><div class="indented"><p id="25074cf5-1ec6-8039-a039-c89081893e6c" class="">The ALTER statement in SQL is used to modify the structure of an existing table.</p><blockquote id="25074cf5-1ec6-80cd-97b4-d691ff286df9" class="">ALTER TABLE table_name<br/>ADD/MODIFY/DROP column_name data_type;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80b9-bb41-da736106e52b" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">ALTER TABLE Employees    
+ADD COLUMN Email VARCHAR(255); # add
+
+ALTER TABLE Employees
+MODIFY COLUMN Salary DECIMAL(12, 2);  # modify
+
+ALTER TABLE Employees
+DROP COLUMN Department; #delete column
+
+ALTER TABLE Employees
+RENAME COLUMN EmployeeID TO EmpID; #rename column</code></pre></div></details><hr id="25074cf5-1ec6-80b5-aa98-ebf05f51d23e"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">insert into database</summary><div class="indented"><p id="25074cf5-1ec6-80fc-8ec7-e9780405239a" class="">The INSERT statement in SQL is used to add new rows to a table.</p><blockquote id="25074cf5-1ec6-800a-b08d-d18ea440e43a" class="">INSERT INTO table_name (column1, column2, ...)<br/>VALUES (value1, value2, ...);</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80c3-bc83-cc8beb372485" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">INSERT INTO Employees (Name, Department, Salary)
+VALUES (&#x27;John Doe&#x27;, &#x27;Sales&#x27;, 50000);
+
+#insert multiple values
+INSERT INTO Employees (Name, Department, Salary)
+VALUES
+    (&#x27;John Doe&#x27;, &#x27;Sales&#x27;, 50000),
+    (&#x27;Jane Smith&#x27;, &#x27;Marketing&#x27;, 60000),
+    (&#x27;Bob Johnson&#x27;, &#x27;IT&#x27;, 70000);
+  
+ #inserting data without specifying column names
+ INSERT INTO Employees
+VALUES (1, &#x27;John Doe&#x27;, &#x27;Sales&#x27;, 50000);</code></pre></div></details><hr id="25074cf5-1ec6-8012-8f24-f726d570fe1b"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">update values</summary><div class="indented"><p id="25074cf5-1ec6-805d-a999-cd7794c99e1e" class="">The UPDATE statement in SQL is used to modify existing rows in a table.</p><blockquote id="25074cf5-1ec6-800e-978e-c30ed1f0296b" class="">UPDATE table_name<br/>SET column1 = value1, column2 = value2, ...<br/>WHERE condition;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80a9-956e-e6d93223b7e4" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">UPDATE Employees
+SET Salary = 55000, Department = &#x27;Marketing&#x27;
+WHERE EmployeeID = 1;</code></pre></div></details><hr id="25074cf5-1ec6-80c2-85e8-f8e38358c4fe"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">delete</summary><div class="indented"><p id="25074cf5-1ec6-8044-84d7-cd3b6a9f4762" class="">The DELETE statement in SQL is used to remove existing rows from a table</p><blockquote id="25074cf5-1ec6-80e0-8c33-ec275383eb61" class="">DELETE FROM table_name<br/>WHERE condition;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-806a-894b-f9656ff01000" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">DELETE FROM Employees
+WHERE EmployeeID = 1;</code></pre></div></details><hr id="25074cf5-1ec6-8034-94bb-cbdccc2c12ed"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">select statement</summary><div class="indented"><p id="25074cf5-1ec6-8000-a32d-fc89c2872f79" class="">The SELECT statement in SQL is used to retrieve data from one or more tables. </p><blockquote id="25074cf5-1ec6-803b-b9b1-fac432d72a42" class="">SELECT column1, column2, ...<br/>FROM table_name;</blockquote><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="25074cf5-1ec6-80c8-a113-f655973fa152"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="25074cf5-1ec6-805a-a7b3-c7a129828a70" class="">Key Components:</p><ol type="1" id="25074cf5-1ec6-8022-955f-e167d1ced708" class="numbered-list" start="1"><li>Columns: Specify the columns you want to retrieve.</li></ol><ol type="1" id="25074cf5-1ec6-8032-8b64-e972f423f738" class="numbered-list" start="2"><li>Table name: Specify the table(s) from which to retrieve data.</li></ol><ol type="1" id="25074cf5-1ec6-80a5-b551-dbeb9cc4b1d5" class="numbered-list" start="3"><li>Conditions: Use WHERE, JOIN, GROUP BY, HAVING, and ORDER BY to filter, sort, and aggregate data.</li></ol></div></figure></div></details><hr id="25074cf5-1ec6-80bd-8f54-dd1d230f9a78"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">where</summary><div class="indented"><p id="25074cf5-1ec6-80e9-a45e-d30c5edb5a6a" class="">The WHERE clause in SQL is used to filter data based on specific conditions</p><blockquote id="25074cf5-1ec6-80a9-a520-f0e4268612a4" class="">SELECT column1, column2, ...<br/>FROM table_name<br/>WHERE condition;</blockquote><p id="25074cf5-1ec6-804b-ac93-f7688933d38b" class="">
+</p><ol type="1" id="25074cf5-1ec6-806e-b732-f549b15d7338" class="numbered-list" start="1"><li>Simple condition:</li></ol><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-8071-9a09-e116b78e781a" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+WHERE Department = &#x27;Sales&#x27;;</code></pre><p id="25074cf5-1ec6-80cc-bd9f-cf0363f428c9" class="">
+</p><ol type="1" id="25074cf5-1ec6-805f-b7af-ece7d9b96551" class="numbered-list" start="2"><li>Multiple conditions:</li></ol><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-8093-8523-df3f8cc370b8" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+WHERE Department = &#x27;Sales&#x27; AND Salary &gt; 50000;</code></pre><p id="25074cf5-1ec6-8091-8600-ee4ce2174d42" class="">
+</p><ol type="1" id="25074cf5-1ec6-806f-a643-f0e12f4f260f" class="numbered-list" start="3"><li>Using operators:</li></ol><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-805a-9e79-dfbee9c509b1" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+WHERE Salary BETWEEN 40000 AND 60000;</code></pre><p id="25074cf5-1ec6-80c8-be2e-e739436f03ce" class="">
+</p><ol type="1" id="25074cf5-1ec6-8024-8d26-d4ec81bd2b0a" class="numbered-list" start="4"><li>Using IN operator:</li></ol><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-800c-931f-fdf3a45846b9" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+WHERE Department IN (&#x27;Sales&#x27;, &#x27;Marketing&#x27;, &#x27;IT&#x27;);</code></pre><p id="25074cf5-1ec6-805c-b76d-f222b6a0fef9" class="">
+</p><ol type="1" id="25074cf5-1ec6-8051-9eb7-eb2cace9106f" class="numbered-list" start="5"><li>Using LIKE operator:</li></ol><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80e2-9374-c8ef73734f82" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+WHERE Name LIKE &#x27;%John%&#x27;;</code></pre><p id="25074cf5-1ec6-8034-8019-fb0f374177e6" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="25074cf5-1ec6-8003-8745-d652c82872a7"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="25074cf5-1ec6-8053-a323-f1069a19f3e0" class="">Common Operators:</p><ol type="1" id="25074cf5-1ec6-80c5-85c1-fa04c4930a0f" class="numbered-list" start="1"><li>Comparison operators:<ul id="25074cf5-1ec6-8010-9a2f-ccff6647ec9a" class="bulleted-list"><li style="list-style-type:disc">=, !=, &lt;&gt;, &gt;, &lt;, &gt;= , &lt;=</li></ul></li></ol><ol type="1" id="25074cf5-1ec6-8085-ab19-ebe380977669" class="numbered-list" start="2"><li>Logical operators:<ul id="25074cf5-1ec6-8080-9159-edd6b0082948" class="bulleted-list"><li style="list-style-type:disc">AND, OR, NOT</li></ul></li></ol><ol type="1" id="25074cf5-1ec6-8084-be9d-ecbf3ab4da0b" class="numbered-list" start="3"><li>Special operators:<ul id="25074cf5-1ec6-8021-86d0-f8384ffddd7b" class="bulleted-list"><li style="list-style-type:disc">IN, BETWEEN, LIKE, IS NULL, IS NOT NULL</li></ul></li></ol></div></figure></div></details><hr id="25074cf5-1ec6-804d-ae5a-cfe2fe58ff48"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">Aggregate functions</summary><div class="indented"><ol type="1" id="25074cf5-1ec6-8039-a689-cec94dc89f89" class="numbered-list" start="1"><li>SUM:</li></ol><p id="25074cf5-1ec6-80d3-b632-ea6a5983c16a" class="">     Purpose: Calculates the total sum of a set of values.</p><p id="25074cf5-1ec6-80f7-a1b4-ebe4eefda4c6" class="">     Syntax: SUM(column_name)</p><blockquote id="25074cf5-1ec6-800e-bad9-de471d5ad3c4" class="">SELECT SUM(column_name)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80f2-b470-fd02cf0be87f" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT SUM(Salary)
+FROM Employees;</code></pre><ol type="1" id="25074cf5-1ec6-8077-b5d2-c568b78772ff" class="numbered-list" start="2"><li>AVG:</li></ol><p id="25074cf5-1ec6-80a0-a0f5-e3aa571c02bd" class="">      Purpose: Calculates the average value of a set of values.<br/>      Syntax: AVG(column_name)</p><blockquote id="25074cf5-1ec6-8085-ae82-e07a215919fb" class="">SELECT AVG(column_name)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80da-8d95-e4214a1a4e56" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT AVG(Salary)
+FROM Employees;</code></pre><p id="25074cf5-1ec6-808c-a2bd-d40dfc926b7b" class=""><br/> 3.  COUNT:<br/>       Purpose: Counts the number of rows in a table or the number of non-NULL values in a column.<br/>       Syntax: COUNT(*) : Counts all rows in a table.<br/>                     COUNT(column_name) : Counts non-NULL values in a column.</p><blockquote id="25074cf5-1ec6-8030-b741-ce69236ec1da" class="">SELECT COUNT(column_name)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-809f-812c-d858014d7bb8" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT COUNT(*)
+FROM Employees;
+
+SELECT COUNT(Department)
+FROM Employees;</code></pre></div></details><hr id="25074cf5-1ec6-80cb-90f0-c8d2da7861a2"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">Numeric functions</summary><div class="indented"><h3 id="25074cf5-1ec6-80cd-9131-f67b1b605169" class="">ceil() - </h3><p id="25074cf5-1ec6-8099-be09-cc2b46246b49" class="">The CEIL or CEILING function returns the smallest integer greater than or equal to a number.</p><blockquote id="25074cf5-1ec6-807c-ad0b-cb2268d3b92f" class="">SELECT CEIL(column_name)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80ac-8c58-d1a6d723580d" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT CEIL(10.3); # 11</code></pre><h3 id="25074cf5-1ec6-8078-a3e1-ec21b44bcdfc" class="">floor() -</h3><p id="25074cf5-1ec6-8016-a50c-f83c1c15b06d" class="">The FLOOR function returns the largest integer less than or equal to a number.</p><blockquote id="25074cf5-1ec6-8065-a5fd-efcc75af67fc" class="">SELECT FLOOR(column_name)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-8024-91d0-cdf9defeda99" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT FLOOR(10.7); # 10</code></pre><h3 id="25074cf5-1ec6-80cd-8235-cd05bb7a2c99" class="">round() -</h3><p id="25074cf5-1ec6-8013-907b-d4a2ad254f18" class="">The ROUND function rounds a number to a specified number of decimal places.</p><blockquote id="25074cf5-1ec6-802d-b87d-fad4315c1953" class="">SELECT ROUND(column_name, decimals)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-8096-8335-dfae2f30d39a" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT ROUND(10.734, 2); # 10.73</code></pre><h3 id="25074cf5-1ec6-8025-8624-e50004e27229" class="">power() - </h3><p id="25074cf5-1ec6-80d9-83f9-d90613109b48" class="">The POWER function raises a number to a specified power.</p><blockquote id="25074cf5-1ec6-802a-9253-e87cb48ef077" class="">SELECT POWER(column_name, power)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80e5-9583-c3967dd91ade" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT POWER(2, 3); # 8</code></pre><h3 id="25074cf5-1ec6-802d-99d8-eeaf6c342d28" class="">sqrt() - </h3><p id="25074cf5-1ec6-803b-95c6-d666af7541e0" class=""><strong>The SQRT function returns the square root of a number.</strong></p><blockquote id="25074cf5-1ec6-80c7-b60c-d650b1c7a106" class="">SELECT SQRT(column_name)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80dc-9b14-fce54f7aeacd" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT SQRT(16); # 4</code></pre></div></details><hr id="25074cf5-1ec6-8035-a380-f089fb1be6df"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">String Functions</summary><div class="indented"><h3 id="25074cf5-1ec6-80ac-a918-d6db9bc2dd05" class="">concat() - </h3><p id="25074cf5-1ec6-80ff-a3eb-dea33f1f4819" class="">The CONCAT function combines two or more strings into a single string.</p><blockquote id="25074cf5-1ec6-800c-8f3e-e2487bb34b50" class="">SELECT CONCAT(string1, string2)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80c3-9593-f028b920efc4" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT CONCAT(&#x27;Hello, &#x27;, &#x27;World!&#x27;); # Hello, World</code></pre><h3 id="25074cf5-1ec6-8068-8183-ef57e3a0a71b" class="">length()-</h3><p id="25074cf5-1ec6-80af-9f65-fb10b21562e9" class="">The LENGTH function returns the length of a string.</p><blockquote id="25074cf5-1ec6-80aa-9e8f-fcbe4b8862e5" class="">SELECT LENGTH(string)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-8044-ba02-ec7c2ed02d0f" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT LENGTH(&#x27;Hello&#x27;); # 5</code></pre><h3 id="25074cf5-1ec6-806e-90cd-ee76508bd626" class="">lower()-</h3><p id="25074cf5-1ec6-80ef-85e8-fd87f4e08527" class="">The LOWER function converts a string to lowercase.</p><blockquote id="25074cf5-1ec6-801f-97ca-fb69c018b961" class="">SELECT LOWER(string)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80cc-893a-dc9c9f3b4522" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT LOWER(&#x27;HELLO&#x27;); #hello</code></pre><h3 id="25074cf5-1ec6-80c7-beba-cc27d1fadebf" class="">upper()-</h3><p id="25074cf5-1ec6-8002-8956-c92ad90c2917" class="">The UPPER function converts a string to uppercase.</p><blockquote id="25074cf5-1ec6-80cc-8f8b-d456e8c62ab6" class="">SELECT UPPER(string)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-806e-bb25-d12bf4dee8f4" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT UPPER(&#x27;hello&#x27;); #HELLO</code></pre><h3 id="25074cf5-1ec6-8051-a707-d99a15c01890" class="">substrring()-</h3><p id="25074cf5-1ec6-80a4-af0f-d975e43c4491" class="">The SUBSTRING function extracts a portion of a string.</p><blockquote id="25074cf5-1ec6-80cd-a64a-da2cb28bc670" class="">SELECT SUBSTRING(string, start_position, length)<br/>FROM table_name;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80d3-9f91-c63b84c6feba" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT SUBSTRING(&#x27;Hello World&#x27;, 7, 5); #World</code></pre></div></details><hr id="25074cf5-1ec6-80a7-b368-c067f7897bc2"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">case</summary><div class="indented"><p id="25074cf5-1ec6-806b-b9fb-dc6be87fceca" class="">The CASE statement in SQL is used to perform conditional logic and return a specific value based on certain conditions.</p><blockquote id="25074cf5-1ec6-80d4-a501-d11fb4de3ede" class="">CASE<br/>WHEN condition1 THEN result1<br/>WHEN condition2 THEN result2<br/>...<br/>ELSE default_result<br/>END;</blockquote><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-804f-b0d8-caf21aeb33cd" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">CASE
+        WHEN Salary &gt; 50000 THEN &#x27;High&#x27;
+        WHEN Salary &gt; 30000 THEN &#x27;Medium&#x27;
+        ELSE &#x27;Low&#x27;
+    END AS SalaryCategory
+FROM Employees;</code></pre></div></details><hr id="25074cf5-1ec6-80e4-8b93-f5791bac25c5"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">joins</summary><div class="indented"><h3 id="25074cf5-1ec6-8086-9349-e48050b42459" class="">1. Inner join -</h3><p id="25074cf5-1ec6-803d-ac1c-e41b10b82c68" class="">Returns rows that have a match in both tables.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-803a-8234-fb926653f68c" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+INNER JOIN Departments
+ON Employees.DepartmentID = Departments.DepartmentID;</code></pre><h3 id="25074cf5-1ec6-807d-aa19-f70aed36a3a4" class="">2. Left Join-</h3><p id="25074cf5-1ec6-80ec-a173-dfcb86ad942d" class="">Returns all rows from the left table and matching rows from the right table. If there&#x27;s no match, the result will contain NULL values.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-805a-8e64-ce892b1afcfe" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+LEFT JOIN Departments
+ON Employees.DepartmentID = Departments.DepartmentID;</code></pre><h3 id="25074cf5-1ec6-80dd-b286-faac62ed89a2" class="">3. Right join -</h3><p id="25074cf5-1ec6-809f-970c-dd1c564cb208" class="">Similar to LEFT JOIN, but returns all rows from the right table and matching rows from the left table.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80dc-984e-d83bec93cdd7" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+RIGHT JOIN Departments
+ON Employees.DepartmentID = Departments.DepartmentID;</code></pre><h3 id="25074cf5-1ec6-80df-ab5c-fee476a206bc" class="">4. Full join - </h3><p id="25074cf5-1ec6-804c-85ad-fa8a6281472a" class="">Returns all rows from both tables, with NULL values in the columns where there&#x27;s no match.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-8063-a62e-cf4d1579b47d" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+FULL JOIN Departments
+ON Employees.DepartmentID = Departments.DepartmentID;</code></pre><h3 id="25074cf5-1ec6-8003-8c82-ffdc482e9add" class="">5. Cross join-</h3><p id="25074cf5-1ec6-801c-9a4b-d53cee9704f6" class="">Returns the Cartesian product of both tables, with each row of one table combined with each row of the other table.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-8083-bdda-db81a132cfe7" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+CROSS JOIN Departments;</code></pre></div></details><hr id="25074cf5-1ec6-80ec-9f12-c0fce0d9499d"/><details open=""><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0">Subqueries</summary><div class="indented"><p id="25074cf5-1ec6-8025-9b6d-c293498f9483" class="">A subquery is a query nested inside another query. The inner query (subquery) is used to get a set of rows, and the outer query is used to get the desired result from the inner query.</p><h3 id="25074cf5-1ec6-80f8-b7b8-d151cc7c0a28" class="">1. Single-row subquery: </h3><p id="25074cf5-1ec6-8068-bf44-c140735d7003" class="">Returns only one row.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80d9-a863-c0c051988ca0" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+WHERE Salary = (SELECT MAX(Salary) FROM Employees);</code></pre><h3 id="25074cf5-1ec6-8094-9178-d6abe78b6557" class="">2. Multiple-row subquery:</h3><p id="25074cf5-1ec6-80dc-80ee-e97eee0dfe55" class="">Returns more than one row.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-8079-998a-f29455c12db1" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees
+WHERE DepartmentID IN (SELECT DepartmentID FROM Departments WHERE Location = &#x27;New York&#x27;);</code></pre><h3 id="25074cf5-1ec6-8010-af08-f03631c515c7" class="">3.  Correlated subquery:</h3><p id="25074cf5-1ec6-802b-b189-cc89351684c2" class="">References the outer query and is re-executed for each row.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="25074cf5-1ec6-80a2-8e72-e546047a1fce" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT *
+FROM Employees e
+WHERE Salary &gt; (SELECT AVG(Salary) FROM Employees WHERE DepartmentID = e.DepartmentID);</code></pre><p id="25074cf5-1ec6-80d9-b5e2-fea49af7877f" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="25074cf5-1ec6-803d-8449-ee907e8bb609"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><p id="25074cf5-1ec6-8012-8efd-dc86f79e0928" class="">Subquery Operators:</p><ol type="1" id="25074cf5-1ec6-80f4-b0f3-f912e8c41c75" class="numbered-list" start="1"><li>IN: Used to check if a value is in a list of values returned by a subquery.</li></ol><ol type="1" id="25074cf5-1ec6-802f-a249-cd6b354de383" class="numbered-list" start="2"><li>EXISTS: Used to check if a subquery returns any rows.</li></ol><ol type="1" id="25074cf5-1ec6-801c-a8c0-ca9d15980b93" class="numbered-list" start="3"><li>ALL: Used to compare a value with all values returned by a subquery.</li></ol><ol type="1" id="25074cf5-1ec6-803f-8e9d-d35a0a525f4f" class="numbered-list" start="4"><li>ANY: Used to compare a value with any value returned by a subquery.</li></ol></div></figure></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
